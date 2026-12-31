@@ -8,8 +8,8 @@ const md = new MarkdownIt();
 export const escape = md.utils.escapeHtml;
 
 function readGuide(lang, id) {
-  const path = `website/guides/${lang}/${id}.md`;
-  return parseGuide(readFileSync(path, "utf8"), path);
+  const path = new URL(`./guides/${lang}/${id}.md`, import.meta.url);
+  return parseGuide(readFileSync(path, "utf8"), path.pathname);
 }
 
 export function parseGuide(markdown, path) {
