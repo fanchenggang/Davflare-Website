@@ -1,0 +1,8 @@
+node_modules/
+dist-site/
+redesign-artifacts/
+.wrangler/
+.env
+.env.*
+.dev.vars*
+.DS_Store

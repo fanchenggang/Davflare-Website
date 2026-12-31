@@ -1,0 +1,24 @@
+{
+  "name": "davflare-site",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "markdown-it": "14.3.2",
+    "p-limit": "6.2.0"
+  },
+  "scripts": {
+    "build": "node website/build.mjs",
+    "build:site": "npm run build",
+    "test": "node --test website/*.test.mjs",
+    "test:site:i18n": "node website/build.mjs --all-locales && node website/check.mjs --all-locales",
+    "check": "npm test && npm run build && node website/check.mjs && npm run test:site:i18n && wrangler deploy --dry-run --config website/wrangler.toml",
+    "check:client": "node scripts/client.mjs check",
+    "sync:client": "node scripts/client.mjs sync"
+  },
+  "devDependencies": {
+    "jsdom": "25.0.1",
+    "typescript": "5.5.3",
+    "wrangler": "4.152.0"
+  }
+}
