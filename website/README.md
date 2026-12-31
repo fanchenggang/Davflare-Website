@@ -32,6 +32,17 @@ The site build copies the offline badge UI and verifier from `website/sponsor/`.
 
 Use the version of Wrangler pinned in the root lockfile.
 
+### Verify a release
+
+For a push to [Davflare-Website main](https://github.com/fanchenggang/Davflare-Website/commits/main/), check both `site` and `Workers Builds: davflare-site` on the same commit. Match the deployed commit in Cloudflare to the GitHub revision. From a clean build of that revision, compare the live sitemap and a translated page with their local files.
+
+```sh
+curl -fsS https://davflare.com/sitemap.xml | cmp - dist-site/sitemap.xml
+curl -fsS https://davflare.com/zh/obsidian-sync/ | cmp - dist-site/zh/obsidian-sync/index.html
+```
+
+Confirm the [Sponsor entry](https://davflare.com/sponsor/) still opens on its own Worker. For a deployment with unchanged content, leave `lastmod.json` untouched. IndexNow should have zero new URLs to submit.
+
 ### Manual recovery
 
 From a clean checkout of `main`, sign in to the Cloudflare account that owns `davflare.com` and run these commands at the repository root.
