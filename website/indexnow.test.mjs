@@ -58,6 +58,14 @@ function mock(status, override = {}) {
   return { request, sent };
 }
 
+test("an unchanged release still verifies the proof and sitemap without submitting URLs", async () => {
+  for (const [url, reason] of [[proof, /verification file/], [origin + "sitemap.xml", /Unexpected sitemap/]]) {
+    const { request, sent } = mock(200, { [url]: new Response("wrong") });
+    await assert.rejects(notify([], key, request), reason);
+    assert.equal(sent.length, 0);
+  }
+});
+
 test("successful and pending notifications contain one batch of canonical changes", async () => {
   for (const code of [200, 202]) {
     const { request, sent } = mock(code);

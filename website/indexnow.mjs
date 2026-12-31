@@ -48,7 +48,6 @@ async function verifyLive(pages, key, keyLocation, request) {
 }
 
 export async function notify(pages, key, request = send, attempts = 1) {
-  if (!pages.length) return;
   if (!/^[a-f0-9]{32}$/.test(key ?? "")) throw Error("Missing or invalid INDEXNOW_KEY");
   const keyLocation = origin + "indexnow-" + key + ".txt";
   // A successful build may precede edge propagation. Retry reads only, never
@@ -63,6 +62,7 @@ export async function notify(pages, key, request = send, attempts = 1) {
       await sleep(10000);
     }
   }
+  if (!pages.length) console.log("Verified the live proof and sitemap. No URLs to submit.");
   for (let i = 0; i < pages.length; i += 10000) {
     const urlList = pages.slice(i, i + 10000).map(page => page.url);
     const response = await request(endpoint, {
