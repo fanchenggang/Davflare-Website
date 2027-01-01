@@ -22,6 +22,14 @@
 
 從分配的 `workers.dev` 網址登入並開啟 `/#/setup`，確認 R2 讀寫檢查通過。若要掛載雲端硬碟，請啟用 WebDAV 並在此確認檢查結果。
 
+## 何時需要 D1 或佇列
+
+若要加快搜尋，請在 Workers 或 Pages 將獨立的 D1 資料庫繫結為 `FILE_INDEX`，開啟「設定 → 儲存容量」，等待索引狀態變成 `ready`。檔案仍存放在 R2，使用 D1 無須建立佇列。
+
+若其他應用程式直接寫入同一個儲存桶，可在變更後手動重建索引，或另設 Worker 自動同步。可透過佇列接收 R2 事件，也能只啟用排程核對。現有 Pages 網站無須遷移。
+
+[設定選用的索引同步](https://github.com/fanchenggang/Davflare/blob/main/docs/worker-index-sync.md)
+
 ## 用兩個資料夾試用個人雲端硬碟
 
 日後從 Worker 的 HTTPS 網址登入。R2 儲存桶存放檔案，Davflare 管理登入、資料夾與分享。請勿啟用儲存桶的公開網址，也不要將管理員密碼交給收件者。

@@ -193,6 +193,7 @@ npm ci
 npm run build
 npm run deploy -- --dry-run</code></pre></div>
         <p>${t("secret")}</p>
+        <p>${t("indexOptions")} <a href="${doc("worker-index-sync")}">${t("indexSetup")} ${icon("external")}</a></p>
         <p>${priceLink}</p>
         <div class="row">
           <a class="btn" href="${hub}deploy-cloudflare-workers/">${t("walkthrough")} ${icon("arrow")}</a>

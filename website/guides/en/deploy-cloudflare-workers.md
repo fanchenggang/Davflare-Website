@@ -21,6 +21,14 @@ Sign in at your assigned `workers.dev` URL and open `/#/setup`. Verify that R2 r
 
 ![Folders, previews and search in the Davflare drive](../../drive-home.png)
 
+## When to add D1 or a queue
+
+For faster search, bind a dedicated D1 database as `FILE_INDEX` on Workers or Pages. Open **Settings → Storage capacity** and wait for `ready`. Files stay in R2. You can use D1 without a queue.
+
+If another application writes directly to the bucket, rebuild the index after changes or use a separate Worker for automatic updates. R2 notifications use a queue. A scheduled scan can also run on its own. Existing Pages sites can stay on Pages.
+
+[Set up optional index sync](https://github.com/fanchenggang/Davflare/blob/main/docs/worker-index-sync.md)
+
 ## Organize your personal drive
 
 Use the HTTPS address of your Worker to open the drive. The bucket stores objects, and Davflare handles sign-in, folders and sharing. Keep the R2 public URL disabled. Never send your administrator password to a recipient.

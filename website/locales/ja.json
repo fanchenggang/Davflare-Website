@@ -56,6 +56,8 @@
     "checkBuild": "Workers のビルドをローカルで確認",
     "prerequisites": "Git と Node.js 24 をインストールし、次のコマンドでビルドを確認します。クラウドリソースは作成されません。",
     "copy": "コマンドをコピー",
+    "indexOptions": "既定の構成は Workers + R2 です。既存の Pages や R2 のみの環境はそのまま使えます。検索を高速化するには D1 だけを追加できます。別のツールもバケットに書き込む場合は、Worker で Cloudflare Queues 経由の R2 通知を受信できます。",
+    "indexSetup": "任意のインデックス同期を設定する",
     "secret": "公開前にバケット名を確認し、WEBDAV_USERNAME と WEBDAV_PASSWORD をシークレットに設定します。ログイン後に /#/setup を開き、ストレージと WebDAV を確認します。",
     "walkthrough": "Workers 導入手順",
     "migration": "Workers の設定と移行",
