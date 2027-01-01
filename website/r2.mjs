@@ -89,6 +89,10 @@ export function mountComparison(form) {
   form.querySelector("[type=reset]").hidden = false;
 }
 
+export function estimateHash(tier, values) {
+  return "#r2=" + [tier, ...values].join(",");
+}
+
 // Only accept the numeric fields we share. Never include query strings or account data.
 function restoreEstimate(hash, plan, fields) {
   if (!hash.startsWith("#r2=") || hash.length > 160) return;
@@ -116,6 +120,7 @@ export function mountCalculator(form, now = Date.now()) {
   const capacity = form.querySelector("[data-capacity]");
   const size = capacity.querySelector("input");
   const copy = form.querySelector("[data-share]");
+  const cite = form.querySelector("[data-cite]");
   const feedback = form.querySelector("[data-feedback]");
   const fallback = form.querySelector("[data-link]");
   const win = form.ownerDocument.defaultView;
@@ -151,7 +156,7 @@ export function mountCalculator(form, now = Date.now()) {
     const validSize = size.validity.valid;
     size.setAttribute("aria-invalid", String(!validSize));
     capacity.querySelector("[role=alert]").hidden = validSize;
-    copy.disabled = invalid || !validSize;
+    copy.disabled = cite.disabled = invalid || !validSize;
     const free = freeCapacity(...values.slice(0, 3), size.valueAsNumber);
     capacity.querySelectorAll("[data-left]").forEach((cell, i) => {
       cell.textContent = invalid ? "—" : count.format(free.remaining[i]);
@@ -167,25 +172,39 @@ export function mountCalculator(form, now = Date.now()) {
       row.querySelector("strong").textContent = result ? money(result.costs[i]) : "—";
     });
   }
-  copy.addEventListener("click", async () => {
+  function citation(url, values) {
+    const [gb, writes, reads, retrieved] = values.map(n => n.toLocaleString(lang, { maximumFractionDigits: 20 }));
+    const source = form.querySelector("[data-source]");
+    const parts = [
+      `[Davflare · R2 ${form.getAttribute("aria-label")} ${total.textContent}](${url})`,
+      plan.selectedOptions[0].textContent + "/GB-month",
+      gb + " GB-month", "A × " + writes, "B × " + reads,
+    ];
+    if (plan.value === "ia") parts.push(cite.dataset.retrieval + " " + retrieved + " GB");
+    parts.push(`[Cloudflare R2](${source.href})`);
+    return parts.join(" · ");
+  }
+  async function share({ currentTarget: button }) {
     const version = ++revision;
-    const url = new URL(win.location.href);
-    url.search = "";
-    url.hash = "r2=" + [plan.value, ...fields.map(input =>
-      input.disabled ? input.defaultValue : input.valueAsNumber)].join(",");
+    const values = fields.map(input => input.disabled ? Number(input.defaultValue) : input.valueAsNumber);
+    const url = win.location.origin + win.location.pathname + estimateHash(plan.value, values);
+    const text = button === cite ? citation(url, values) : url;
     feedback.textContent = "";
     fallback.hidden = true;
     try {
-      await win.navigator.clipboard.writeText(url.href);
-      if (version === revision) feedback.textContent = copy.dataset.copied;
+      await win.navigator.clipboard.writeText(text);
+      if (version === revision) feedback.textContent = button.dataset.copied;
     } catch {
       if (version !== revision) return;
+      fallback.setAttribute("aria-label", button.textContent);
       fallback.hidden = false;
-      fallback.value = url.href;
+      fallback.value = text;
       fallback.select();
-      feedback.textContent = copy.dataset.manual;
+      feedback.textContent = button.dataset.manual;
     }
-  });
+  }
+  copy.addEventListener("click", share);
+  cite.addEventListener("click", share);
   for (const button of form.querySelectorAll("[data-preset]")) {
     button.addEventListener("click", () => {
       scenarios[button.dataset.preset].forEach((value, i) => { inputs[i].value = String(value); });

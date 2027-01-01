@@ -1,7 +1,22 @@
-import { estimate, scenarios, rates, comparisonPrices } from "./r2.mjs";
+import { estimate, estimateHash, scenarios, rates, comparisonPrices } from "./r2.mjs";
 
 const tiers = ["legacy", "standard", "ia"];
 const rate = tier => "$" + rates[tier][0] / 10000;
+
+export function exampleCsv(copy, url) {
+  const rows = [
+    [copy.usage, copy.plan, "USD/GB-month", "GB-month", copy.writes, copy.reads, copy.estimate + " (USD)", "URL"],
+  ];
+  for (const [name, usage] of Object.entries(scenarios)) {
+    for (const tier of ["legacy", "standard"]) {
+      const { total } = estimate(tier, ...usage);
+      rows.push([copy[name], copy.standard, rates[tier][0] / 10000, ...usage.slice(0, 3),
+        (Math.round(total / 100) / 100).toFixed(2), url + estimateHash(tier, [...usage, 2])]);
+    }
+  }
+  const quote = value => typeof value === "number" ? value : '"' + value.replaceAll('"', '""') + '"';
+  return "\uFEFF" + rows.map(row => row.map(quote).join(",")).join("\r\n") + "\r\n";
+}
 
 export function examples(t, lang) {
   const price = new Intl.NumberFormat(lang, { style: "currency", currency: "USD" });
@@ -29,6 +44,7 @@ export function examples(t, lang) {
         ${tiers.slice(0, 2).map(tier => `<td>${price.format(estimate(tier, ...usage).total / 10000)}</td>`).join("")}
       </tr>`).join("")}</tbody>
     </table>
+    <p><a download href="r2-examples.csv">${t("downloadExamples")}</a> ${t("downloadHint")}</p>
   </section>`;
 }
 
@@ -51,7 +67,7 @@ export function calculator(t) {
           ${tiers.map(tier => `<option value="${tier}">${t(tier === "ia" ? "ia" : "standard")} · ${rate(tier)}</option>`).join("")}
         </select>
       </label>
-      <p class="r2-note">${t("rateDates")} ${t("oneRate")} <a href="https://developers.cloudflare.com/r2/pricing/">${t("source")} ↗</a></p>
+      <p class="r2-note">${t("rateDates")} ${t("oneRate")} <a data-source href="https://developers.cloudflare.com/r2/pricing/">${t("source")} ↗</a></p>
       <p data-minimum class="r2-note">${t("minimum")}</p>
       <div class="r2-fields">${fields.map(([key, unit], i) => `
         <label>${t(key)} <span>· ${unit}</span>
@@ -79,8 +95,10 @@ export function calculator(t) {
         <small>${t("fileHint")}</small>
       </section>
       <p class="r2-note">${t("scope")}</p>
+      <p class="r2-note">${t("citeHint")}</p>
       <div class="r2-tail">
         <button type="button" data-share data-copied="${t("copied")}" data-manual="${t("manual")}">${t("share")}</button>
+        <button type="button" data-cite data-retrieval="${t("retrieval")}" data-copied="${t("cited")}" data-manual="${t("manualCitation")}">${t("cite")}</button>
         <button type="reset">${t("reset")}</button>
       </div>
       <div role="status" data-feedback></div>
