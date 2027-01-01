@@ -1122,7 +1122,6 @@ pre {
 .r2-head output, .r2-bill > div > * { overflow-wrap: anywhere; }
 .r2-bill > div > :first-child { text-align: left; }
 .r2-bill small { display: block; font-size: 13px; color: var(--muted); }
-.r2-tail span { flex: 1 1 195px; }
 .prose img[src*="obsidian-"] { width: auto; max-width: 100%; margin: 22px auto; }
 
 .price-link { font-weight: 650; color: var(--accent); }
@@ -1222,7 +1221,8 @@ pre {
 [data-capacity] small { display: block; color: var(--muted); margin-top: 12px; }
 .file-count { background: var(--tint); border-radius: 12px; padding: 14px; }
 [data-files] { color: var(--accent); font-size: 28px; }
-.r2-tail button { min-height: 44px; }
+.r2-tail button { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.r2-tail [data-cite] { margin-right: auto; }
 .r2-tail [data-share] { background: var(--fg); color: var(--surface); }
 .r2-tail button:disabled { opacity: .55; cursor: not-allowed; }
 [data-feedback]:not(:empty) { margin-top: 10px; font-size: 14px; }

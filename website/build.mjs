@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, mkdirSync, copyFileSync, writeFileSync } from "node:fs";
 import { topics as sections, icon } from "./content.mjs";
 import { guidePages, guideSlugs, escape } from "./guides.mjs";
+import { exampleCsv } from "./r2-form.mjs";
 import { origin, pageHead } from "./seo.mjs";
 import { locales, sitePath, sponsorPath } from "../shared/i18n/resolve.mjs";
 import { dest, languages, dictionary } from "./locale.mjs";
@@ -252,6 +253,8 @@ npm run deploy -- --dry-run</code></pre></div>
   urls.push({ url, date: lastModified(prefix, html) });
   mkdirSync(dest + prefix, { recursive: true });
   writeFileSync(dest + prefix + "index.html", html);
+  if (guide?.id === "r2-storage-costs")
+    writeFileSync(dest + prefix + "r2-examples.csv", exampleCsv(dictionary(lang).r2, url));
 }
 
 for (const lang of languages) {

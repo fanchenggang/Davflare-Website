@@ -63,6 +63,13 @@ test("shared estimates round trip without query parameters and reject invalid in
     await Promise.resolve();
     assert.equal(copied, url + "#r2=standard,5.5,12,9,20,1.5");
     assert.equal(get("[data-feedback]").textContent, dictionary("en").r2.copied);
+    const link = copied;
+    get("[data-cite]").click();
+    await Promise.resolve();
+    assert.ok(copied.startsWith("[Davflare · R2 Estimated monthly cost $0.00](" + link + ")"));
+    assert.ok(copied.includes("Standard · $0.0185/GB-month · 5.5 GB-month · A × 12 · B × 9"));
+    assert.ok(!copied.includes("source=ignored") && !copied.includes("Data retrieved"));
+    assert.equal(get("[data-feedback]").textContent, dictionary("en").r2.cited);
     const navigate = hash => {
       window.history.replaceState(null, "", "#" + hash);
       window.dispatchEvent(new window.Event("hashchange"));
@@ -77,6 +84,11 @@ test("shared estimates round trip without query parameters and reject invalid in
     assert.equal(get("output").textContent, "$0.03");
     assert.equal(get("[data-feedback]").textContent, "");
     assert.ok(get("[data-capacity]").hidden);
+    get("[data-cite]").click();
+    await Promise.resolve();
+    assert.ok(copied.includes("Data retrieved 2 GB"));
+    assert.ok(copied.includes("#r2=ia,1,0,0,2,2)"));
+    assert.ok(copied.includes("$0.03"));
     form.reset();
     assert.equal(get("select").value, "legacy");
     assert.equal(get("output").textContent, "$1.35");

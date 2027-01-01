@@ -289,6 +289,7 @@ for (const [url, doc] of pages) {
     size.value = "0";
     update();
     assert.equal(get("[data-share]").disabled, true);
+    assert.equal(get("[data-cite]").disabled, true);
     assert.equal(get("[data-files]").textContent, "—");
     assert.equal(output(), money.format(0));
     size.value = "0.5";
@@ -297,6 +298,13 @@ for (const [url, doc] of pages) {
     get("[data-share]").click();
     assert.equal(get("[data-link]").hidden, false);
     assert.equal(get("[data-link]").value, url + "#r2=legacy,5,30000,150000,20,0.5");
+    get("[data-cite]").click();
+    const citation = get("[data-link]").value;
+    assert.ok(citation.includes("](" + url + "#r2=legacy,5,30000,150000,20,0.5)"));
+    assert.ok(citation.includes(money.format(0)));
+    assert.ok(citation.includes("https://developers.cloudflare.com/r2/pricing/"));
+    assert.equal(get("[data-feedback]").textContent, dictionary(lang).r2.manualCitation);
+    assert.equal(get("[data-link]").getAttribute("aria-label"), dictionary(lang).r2.cite);
     get('[data-preset="images"]').click();
     assert.equal(get("[data-link]").hidden, true);
     assert.equal(output(), money.format(6.9));
@@ -376,6 +384,14 @@ for (const [url, doc] of pages) {
     assert.equal(prefixed.pathname, "/project" + target.pathname, url + " loses Pages prefix " + rel);
     if (samples.includes(target.href)) {
       assert.equal(target.href, home + "field-notes/");
+      continue;
+    }
+    if (hasCalculator && el.matches('a[download][href="r2-examples.csv"]')) {
+      assert.equal(target.href, url + "r2-examples.csv");
+      const csv = read(target.pathname.slice(1)).trim().split("\r\n");
+      assert.equal(csv.length, 9);
+      assert.ok(csv[0].includes(dictionary(lang).r2.estimate));
+      assert.ok(csv.at(-1).endsWith(`"18.32","${url}#r2=standard,1000,100000,1000000,20,2"`));
       continue;
     }
     if (el.tagName === "A" && !el.hasAttribute("hreflang"))

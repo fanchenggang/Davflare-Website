@@ -338,7 +338,13 @@
     "share": "예상 요금 링크 복사",
     "copied": "단가와 사용량이 포함된 링크를 복사했습니다.",
     "manual": "아래 링크를 직접 복사하세요.",
-    "backup": "1 TB 백업"
+    "backup": "1 TB 백업",
+    "downloadExamples": "요금 예시 다운로드(CSV)",
+    "downloadHint": "각 행의 링크를 열면 같은 단가와 사용량으로 월 요금을 다시 계산할 수 있습니다.",
+    "cite": "Markdown 복사",
+    "cited": "예상 월 요금과 가격 출처를 Markdown으로 복사했습니다.",
+    "manualCitation": "아래 Markdown을 직접 복사하세요.",
+    "citeHint": "글이나 README에 예상 요금을 인용하려면 Markdown을 복사하세요. 독자는 링크에서 사용량을 확인하고 값을 바꿔 다시 계산할 수 있습니다."
   },
   "notes": {
     "choose": "노트로 무엇을 하고 싶으세요?",
