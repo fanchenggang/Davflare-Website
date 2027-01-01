@@ -1,6 +1,6 @@
-# 自架 Obsidian Publish 替代方案，選擇要公開的筆記
+# 自架 Obsidian Publish 替代方案，保留雙向連結與圖片
 
-選取部分 Markdown 筆記，建立有目錄、反向連結和圖片的公開網站。
+用兩篇互相連結的筆記與一張封面圖建立獨立網域網站，預覽讀者畫面，並比較 Davflare、Quartz 與 Obsidian Publish。
 
 ## 分開公開資料
 

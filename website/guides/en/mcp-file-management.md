@@ -4,7 +4,9 @@ Connect an assistant to Davflare, list sample files and review a proposed folder
 
 ## Create a dedicated key
 
-Enable API keys and MCP in drive Settings. Create a separate key per trusted client. The endpoint looks like `https://drive.example.com/mcp`. Start with a folder of public samples. Even filenames can contain private information.
+Enable API keys and MCP in drive Settings. Create a separate key per trusted client. The endpoint looks like `https://drive.example.com/mcp`. Start with a folder of public samples. Even filenames can contain private information. Select only `Demo` and allow reading. Keep smart confirmation on. Subfolders are included.
+
+[AI cloud drive](../../ai-drive/) · [AI file management](../ai-file-organization/)
 
 ## Export the client configuration
 

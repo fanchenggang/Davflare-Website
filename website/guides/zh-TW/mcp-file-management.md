@@ -4,7 +4,9 @@
 
 ## 建立專用金鑰
 
-在設定中啟用 API 金鑰與 MCP。每個可信用戶端各建一組，端點如 `https://drive.example.com/mcp`。僅用可公開的範例，檔名也可能含個資。
+在設定中啟用 API 金鑰與 MCP。每個可信用戶端各建一組，端點如 `https://drive.example.com/mcp`。僅用可公開的範例，檔名也可能含個資。選擇「指定目錄」，只勾選 `Demo`，僅開放讀取並保留智慧確認。子資料夾也會一併授權。
+
+[AI 雲端硬碟](../../ai-drive/) · [AI 檔案管理](../ai-file-organization/)
 
 ## 匯出設定
 

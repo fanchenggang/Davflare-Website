@@ -1,6 +1,6 @@
-# Obsidian auf PC und Handy mit Remotely Save und WebDAV abgleichen
+# Obsidian mit WebDAV und Remotely Save synchronisieren
 
-Sichere deine Notizen. Prüfe die Übertragung zwischen Rechner und Telefon mit einer Notiz und einem Bild.
+So trägst du Serveradresse und Basisordner richtig ein. Teste den Abgleich zwischen Rechner und Smartphone mit einer Notiz und einem Bild in beide Richtungen.
 
 ## Adresse ermitteln
 
@@ -46,5 +46,9 @@ Beende die Bearbeitung am alten Gerät und pausiere den automatischen Abgleich a
 - **Computer und Handy synchronisieren** — Für dauerhaften Abgleich wählst du denselben WebDAV-Basisordner und startest am neuen Gerät mit einem leeren Tresor. Warte vor dem Download auf den vollständigen Upload. Nutze nur einen Synchronisierungsdienst pro Ordner.
 
 Prüfe eine neue und eine alte Notiz, ein eingebettetes Bild und einen internen Link. Teste beim Abgleich auch eine Änderung in Gegenrichtung. Fehlt etwas, stoppe beide Clients, behalte die Teilkopie und öffne vor dem nächsten Versuch die Sicherung in einem neuen Ordner.
+
+## Wo bleibt die Änderung hängen?
+
+Schreibe am Rechner in einem unverschlüsselten Testtresor `one` in `check.md`. Synchronisiere manuell und öffne die Datei im Web. Steht dort der alte Text, prüfe das Upload-Protokoll am Rechner. Steht dort `one`, aber auf dem Handy noch der alte Text, prüfe dort Basisordner und Downloadfilter. Ändere den Text am Handy in `two` und teste den Rückweg.
 
 [Sync-Methoden vergleichen](../obsidian-sync-options/) · [Windows und iPhone abgleichen](../obsidian-windows-iphone/) · [Fehler in Remotely Save beheben](../remotely-save-troubleshooting/)

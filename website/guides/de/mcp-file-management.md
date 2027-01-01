@@ -4,7 +4,9 @@ Lass Beispieldateien auflisten und prüfe einen Vorschlag zur Ordnung vor jeder 
 
 ## Eigener Schlüssel
 
-Aktiviere API-Schlüssel und MCP. Erstelle pro vertrauenswürdigem Client einen Schlüssel. Der Endpunkt lautet etwa `https://drive.example.com/mcp`. Nutze öffentliche Beispiele, auch Dateinamen können privat sein.
+Aktiviere API-Schlüssel und MCP. Erstelle pro vertrauenswürdigem Client einen Schlüssel. Der Endpunkt lautet etwa `https://drive.example.com/mcp`. Nutze öffentliche Beispiele, auch Dateinamen können privat sein. Wähle nur `Demo`, erlaube ausschließlich Lesezugriff und lass die intelligente Bestätigung aktiv. Unterordner sind eingeschlossen.
+
+[Cloud-Speicher mit KI](../../ai-drive/) · [Dateiverwaltung mit KI](../ai-file-organization/)
 
 ## Konfiguration übernehmen
 

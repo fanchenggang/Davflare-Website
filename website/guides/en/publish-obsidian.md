@@ -1,6 +1,6 @@
-# A self-hosted alternative to Obsidian Publish for selected notes
+# Self-hosted Obsidian Publish alternative with backlinks
 
-Turn synced Markdown notes into a public site with navigation, backlinks and images while keeping the rest of your vault private.
+Publish two linked Markdown notes and a cover image on your own domain. Preview the result and compare Davflare with Quartz and Obsidian Publish.
 
 ## Separate public material
 

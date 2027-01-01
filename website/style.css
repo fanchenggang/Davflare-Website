@@ -334,6 +334,9 @@ p,
   border: 1px solid var(--edge);
   background: var(--surface);
 }
+#features .grid a[href$="/ai-drive/"] {
+  grid-column: 1 / -1;
+}
 .grid a:hover,
 #files article:hover,
 .btn:hover {

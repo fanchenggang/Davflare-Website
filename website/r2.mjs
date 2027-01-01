@@ -1,4 +1,4 @@
-// USD in ten-thousandths, so totals round only once. Rates checked 2026-12-31.
+// USD in ten-thousandths, so totals round only once. Rates checked 2027-01-01.
 // https://developers.cloudflare.com/r2/pricing/
 export const rates = {
   standard: [185, 45000, 3600, 0],
@@ -11,6 +11,7 @@ export const scenarios = {
   drive: [100, 100000, 1000000, 20],
   notes: [5, 30000, 150000, 2],
   images: [50, 1200000, 15000000, 300],
+  backup: [1000, 100000, 1000000, 20],
 };
 
 const allowance = [10, 1e6, 1e7];

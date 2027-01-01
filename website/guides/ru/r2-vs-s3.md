@@ -1,6 +1,6 @@
-# Сравнение цен Cloudflare R2 и Amazon S3 с калькулятором
+# Калькулятор стоимости Cloudflare R2 и Amazon S3
 
-Сравните ежемесячные расходы на стандартное хранение, запросы и скачивания через интернет. В примере с диском на 100 ГБ R2 стоит 1,35 или 1,67 доллара, а S3 — 3,20 доллара.
+Сравните хранение, запросы и скачивание для 100 ГБ и 1 ТБ. В примере со 100 ГБ R2 Standard по новой ставке стоит 1,67 доллара в месяц, а S3 в us-east-1 — 3,20 доллара.
 
 ## Сколько придётся платить, если скачиваний станет больше?
 
@@ -21,4 +21,8 @@
 
 [Расчёт для R2](../r2-storage-costs/) · [Личный диск на R2](../deploy-cloudflare-workers/) · [S3 через Docker](../docker-s3/)
 
-[Cloudflare R2](https://developers.cloudflare.com/r2/pricing/) · [Amazon S3](https://aws.amazon.com/s3/pricing/) · [AWS Data Transfer](https://aws.amazon.com/ec2/pricing/on-demand/) · 2026-12-31
+[Cloudflare R2](https://developers.cloudflare.com/r2/pricing/) · [Amazon S3](https://aws.amazon.com/s3/pricing/) · [AWS Data Transfer](https://aws.amazon.com/ec2/pricing/on-demand/) · 2027-01-01
+
+## Сколько стоит восстановить всю копию?
+
+Выберите «Копия на 1 ТБ» и оставьте 100 ГБ бесплатного трафика AWS. При скачивании 20 ГБ S3 стоит 23,90 доллара. Увеличьте объём до 1 000 ГБ при том же числе запросов. За 900 ГБ сверх квоты добавится 81 доллар. Итого для S3 — **104,90 доллара**, для R2 Standard по новой ставке по-прежнему **18,32 доллара**.

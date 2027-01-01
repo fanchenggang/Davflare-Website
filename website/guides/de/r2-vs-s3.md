@@ -1,6 +1,6 @@
-# Cloudflare R2 und Amazon S3 im Kostenvergleich
+# Cloudflare R2 oder Amazon S3? Kosten im Vergleich
 
-Vergleiche monatliche Kosten für Standard-Speicher, Anfragen und Downloads. Das Beispiel mit 100 GB kostet bei R2 je nach Tarif 1,35 oder 1,67 USD, bei S3 3,20 USD.
+Vergleiche Speicher, Anfragen und Downloads für 100 GB und 1 TB. Im Beispiel mit 100 GB kostet R2 Standard zum neuen Preis monatlich 1,67 USD, S3 in us-east-1 kostet 3,20 USD.
 
 ## Was kosten mehr Downloads?
 
@@ -21,4 +21,8 @@ Für private Sicherungen zählen vor allem Speicher und Zugriffe. Nutze beim Bil
 
 [R2-Kostenrechner](../r2-storage-costs/) · [Private Cloud mit R2 einrichten](../deploy-cloudflare-workers/) · [S3 über Docker anbinden](../docker-s3/)
 
-[Cloudflare R2](https://developers.cloudflare.com/r2/pricing/) · [Amazon S3](https://aws.amazon.com/s3/pricing/) · [AWS Data Transfer](https://aws.amazon.com/ec2/pricing/on-demand/) · 2026-12-31
+[Cloudflare R2](https://developers.cloudflare.com/r2/pricing/) · [Amazon S3](https://aws.amazon.com/s3/pricing/) · [AWS Data Transfer](https://aws.amazon.com/ec2/pricing/on-demand/) · 2027-01-01
+
+## Was kostet eine vollständige Wiederherstellung?
+
+Wähle „1 TB Backup“ und lasse 100 GB kostenlosen AWS-Transfer übrig. Bei 20 GB Download kostet S3 23,90 USD. Erhöhe den Download bei gleicher Anzahl an Anfragen auf 1.000 GB. Die 900 kostenpflichtigen GB kosten zusätzlich 81 USD. S3 kommt auf **104,90 USD**, R2 Standard bleibt zum neuen Tarif bei **18,32 USD**.

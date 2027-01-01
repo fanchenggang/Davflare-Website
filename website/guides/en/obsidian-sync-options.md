@@ -1,6 +1,6 @@
-# Obsidian Sync alternatives for a free or self-hosted vault
+# Obsidian Sync alternatives for Windows, iPhone and Mac
 
-Compare Obsidian Sync, iCloud, WebDAV and a one-time copy. Choose by device, recovery needs and what you already pay for.
+Compare iCloud, Remotely Save over WebDAV and Obsidian Sync. Check which option fits a 5 GB vault and how to recover an older note.
 
 ## Do you need ongoing sync?
 
@@ -21,3 +21,7 @@ An existing WebDAV account may have enough space. For R2 Standard, a 5 GB vault 
 ## Try recovery before switching
 
 Use a test vault with a note and an image. Sync, make a separate copy, then edit the note. Restore the earlier copy into another folder and check the image. Only switch once this works. Keep one sync method per folder and a separate [backup](https://obsidian.md/help/backup).
+
+## How does a second bucket affect the free tier?
+
+Keep the 5 GB vault and add 8 GB of photos in another bucket for the full month. With requests still inside the allowance, the account pays for 3 GB, about $0.06 at the new Standard rate. Try entering 13 GB in the [R2 calculator](../r2-storage-costs/).

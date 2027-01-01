@@ -1,6 +1,6 @@
-# Obsidian Publish 대신 직접 선택한 노트 게시하기
+# Obsidian Publish 대신 백링크와 이미지를 직접 호스팅하기
 
-선택한 Markdown 파일에 목차, 역링크 및 이미지를 포함한 사이트를 만듭니다.
+서로 연결된 노트 두 개와 표지 이미지를 내 도메인에 게시하세요. 독자 화면을 미리 보고 Quartz 및 Obsidian Publish와 비교할 수 있습니다.
 
 ## 공개 자료 분리
 

@@ -1,6 +1,6 @@
 # Cloudflare R2 と Amazon S3 の料金比較シミュレーター
 
-標準ストレージ、リクエスト、インターネットへの転送を月単位で比較します。以下の 100 GB の例では R2 が月額 1.35 または 1.67 ドル、S3 が 3.20 ドルです。
+100 GB と 1 TB の保存、リクエスト、転送にかかる費用を比較します。100 GB の例では新料金の R2 Standard が月額 1.67 ドル、米国東部 us-east-1 の S3 が 3.20 ドルです。
 
 ## ダウンロードが増えるといくらになる？
 
@@ -21,4 +21,8 @@
 
 [R2 の料金計算](../r2-storage-costs/) · [R2 で個人用ドライブを作る](../deploy-cloudflare-workers/) · [Docker から S3 に接続する](../docker-s3/)
 
-[Cloudflare R2](https://developers.cloudflare.com/r2/pricing/) · [Amazon S3](https://aws.amazon.com/s3/pricing/) · [AWS Data Transfer](https://aws.amazon.com/ec2/pricing/on-demand/) · 2026-12-31
+[Cloudflare R2](https://developers.cloudflare.com/r2/pricing/) · [Amazon S3](https://aws.amazon.com/s3/pricing/) · [AWS Data Transfer](https://aws.amazon.com/ec2/pricing/on-demand/) · 2027-01-01
+
+## バックアップをすべてダウンロードすると？
+
+「1 TB のバックアップ」を選び、AWS の無料転送枠を 100 GB 残します。20 GB のダウンロードでは S3 は 23.90 ドルです。リクエスト数はそのままで転送量を 1,000 GB にすると、超過分 900 GB の 81 ドルが加算され、合計 **104.90 ドル** になります。新料金の R2 Standard は **18.32 ドル** のままです。

@@ -1,6 +1,6 @@
 # Cloudflare R2 与 Amazon S3 费用对比计算器
 
-按标准存储、请求次数和公网下载量估算月费。以下面的 100 GB 个人网盘为例，R2 每月约 1.35 或 1.67 美元，S3 约 3.20 美元。
+比较 100 GB 和 1 TB 的存储、请求与下载费用。以 100 GB 为例，按新单价计算，R2 标准存储每月 1.67 美元，S3 美国东部一区每月 3.20 美元。
 
 ## 下载量增加后，月费差多少？
 
@@ -21,4 +21,8 @@
 
 [只计算 R2 费用](../r2-storage-costs/) · [搭建 R2 个人网盘](../deploy-cloudflare-workers/) · [用 Docker 连接 S3](../docker-s3/)
 
-[Cloudflare R2](https://developers.cloudflare.com/r2/pricing/) · [Amazon S3](https://aws.amazon.com/s3/pricing/) · [AWS Data Transfer](https://aws.amazon.com/ec2/pricing/on-demand/) · 2026-12-31
+[Cloudflare R2](https://developers.cloudflare.com/r2/pricing/) · [Amazon S3](https://aws.amazon.com/s3/pricing/) · [AWS Data Transfer](https://aws.amazon.com/ec2/pricing/on-demand/) · 2027-01-01
+
+## 整份备份下载一次要花多少？
+
+选择「1 TB 备份」，保留 100 GB 的 AWS 免费流量。下载 20 GB 时，S3 合计 23.90 美元。保持请求数不变，改为下载 1,000 GB。超出的 900 GB 增加 81 美元，S3 合计 **104.90 美元**，按新单价计算的 R2 标准存储仍为 **18.32 美元**。

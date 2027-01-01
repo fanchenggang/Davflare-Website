@@ -1,6 +1,6 @@
-# Alternative zu Obsidian Publish auf dem eigenen Server
+# Alternative zu Obsidian Publish für die eigene Domain
 
-Erstelle eine öffentliche Website mit Verweisen und Bildern aus ausgewählten Markdown-Dateien.
+Veröffentliche zwei verlinkte Notizen mit Titelbild auf deiner Domain. Prüfe die Leseransicht und vergleiche Davflare mit Quartz und Obsidian Publish.
 
 ## Inhalte trennen
 

@@ -182,6 +182,24 @@ for (const [url, doc] of pages) {
     assert.equal(get('main a[href$="/r2-storage-costs/"]').href, home + "guides/r2-storage-costs/");
   if (!suffix) assert.equal(get(".copy .primary").href, home + "demo/");
   assert.ok(!doc.querySelector('a[href*="demo/?view=files"]'));
+  if (!suffix || suffix === "guides/mcp-file-management/")
+    assert.equal(get('main a[href$="/ai-drive/"]').href, home + "ai-drive/");
+  if (suffix === "ai-drive/") {
+    const guide = home + "guides/ai-file-organization/";
+    assert.equal(get(".copy .primary").href, guide);
+    assert.deepEqual(Array.from(doc.querySelectorAll(".note-paths a"), a => a.href), [
+      home + "guides/mcp-file-management/",
+      ...[1, 2, 3, 4].map(step => guide + "#step-" + step),
+      home + "deploy/",
+    ]);
+  }
+  if (suffix === "guides/ai-file-organization/") {
+    assert.deepEqual(JSON.parse(get(".prose code.language-json").textContent), {
+      action: "file_move", args: { path: "Demo/draft.pdf", to: "Demo/report.pdf" }, dryRun: true,
+    });
+    const commands = Array.from(doc.querySelectorAll(".prose code.language-sh"), el => el.textContent);
+    assert.match(commands[1], /file_move .* --dry-run\s*$/);
+  }
   if (suffix === "obsidian-sync/") {
     const paths = Array.from(doc.querySelectorAll(".note-paths a"), a => a.href);
     assert.deepEqual(paths, [
@@ -222,6 +240,10 @@ for (const [url, doc] of pages) {
     assert.equal(get("fieldset").hidden, true);
     totals(1.35, 1.67, 3.20);
     mountComparison(form);
+    get('[data-workload="backup"]').click();
+    totals(14.85, 18.32, 23.90);
+    edit("outbound", 1000);
+    totals(14.85, 18.32, 104.90);
     assert.equal(get("fieldset").hidden, false);
     get('[data-workload="notes"]').click();
     totals(0, 0, 0.33);
@@ -256,7 +278,7 @@ for (const [url, doc] of pages) {
       [7.35, 9.07, 14.9], [14.85, 18.32, 19.9]].map(row => row.map(n => money.format(n))));
     const examples = [...doc.querySelectorAll(".workloads tbody tr")].map(row =>
       [...row.querySelectorAll("td")].map(cell => cell.textContent));
-    assert.deepEqual(examples, [[1.35, 1.67], [0, 0], [6.9, 7.04]].map(row => row.map(n => money.format(n))));
+    assert.deepEqual(examples, [[1.35, 1.67], [0, 0], [6.9, 7.04], [14.85, 18.32]].map(row => row.map(n => money.format(n))));
     get('[data-preset="notes"]').click();
     assert.equal(output(), money.format(0));
     const size = get("[data-capacity] input");
@@ -309,6 +331,11 @@ for (const [url, doc] of pages) {
     const future = form.cloneNode(true);
     mountCalculator(future, Date.UTC(2027, 0, 1));
     assert.equal(future.querySelector("select").value, "standard");
+    future.querySelector('[data-preset="backup"]').click();
+    assert.equal(future.querySelector("output").textContent, money.format(18.32));
+    future.querySelector("select").value = "ia";
+    future.dispatchEvent(new doc.defaultView.Event("input"));
+    assert.equal(future.querySelector("output").textContent, money.format(20.10));
   }
   for (const [slug, kind, other] of [
     ["obsidian-remotely-save", "sync", "publish-obsidian"],

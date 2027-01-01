@@ -77,7 +77,7 @@
     "sponsorNav": "❤️ Unterstützen",
     "privacy": "Nur anonyme Nutzungszahlen. Keine Suchbegriffe oder Dateiinhalte.",
     "guideCenter": "Anleitungen",
-    "guideIntro": "Richte Speicher ein, synchronisiere Notizen und Lesezeichen und veröffentliche deine erste Website. Jede Anleitung zeigt, wie du das Ergebnis prüfst.",
+    "guideIntro": "Berechne die Kosten für Cloudflare R2, synchronisiere Obsidian über WebDAV, veröffentliche Notizen oder ordne Dateien mit KI. Prüfe das Ergebnis direkt.",
     "crumb": "Brotkrumenpfad",
     "related": "Passende Anleitungen",
     "allGuides": "Alle Anleitungen",
@@ -94,6 +94,7 @@
     "deployCategory": "Einrichtung und Speicher",
     "syncCategory": "Synchronisierung und Umzug",
     "publishCategory": "Veröffentlichung und Automatisierung",
+    "aiCategory": "Dateiverwaltung mit KI",
     "calculator": "R2-Kostenrechner"
   },
   "demo": {
@@ -173,9 +174,9 @@
       ]
     },
     "obsidian-sync": {
-      "seo": "Obsidian mit eigenem WebDAV synchronisieren und Notizen veröffentlichen",
+      "seo": "Obsidian synchronisieren mit WebDAV auf PC und Handy",
       "title": "Obsidian synchronisieren",
-      "intro": "Gleiche deinen Tresor mit Remotely Save über WebDAV ab und veröffentliche ausgewählte Notizen.",
+      "intro": "Wähle die passende Lösung für Windows, Mac, iPhone oder Android. Richte Remotely Save ein und prüfe vor dem Umzug, ob Notizen und Bilder auf beiden Geräten ankommen.",
       "steps": [
         "Sichere deinen Tresor. Für einen eigenen Server richtest du Davflare mit einem privaten R2-Bucket, Benutzernamen und Passwort ein. Aktiviere WebDAV und trage die URL mit /webdav/ in Remotely Save ein.",
         "Synchronisiere nacheinander und prüfe eine Testnotiz.",
@@ -257,7 +258,7 @@
       "title": "KI-Assistenten über MCP",
       "intro": "Verbinde Claude oder Cursor über MCP. Suche Dateinamen und prüfe Vorschläge vor dem Verschieben.",
       "steps": [
-        "Aktiviere API-Schlüssel und MCP und erstelle einen eigenen Schlüssel.",
+        "Aktiviere API-Schlüssel und MCP. Beschränke den Schlüssel auf Lesezugriff für den Testordner.",
         "Importiere die Konfiguration in einen vertrauenswürdigen Client. Schütze den Schlüssel.",
         "Frage nach Namen und Größen der PDFs in einem Ordner."
       ],
@@ -271,6 +272,28 @@
           "Vergib pro Client einen Schlüssel. Widerrufe ihn und entferne die Konfiguration."
         ]
       ]
+    },
+    "ai-drive": {
+      "title": "Cloud-Speicher mit KI",
+      "seo": "Dateien mit KI im eigenen Cloud-Speicher ordnen",
+      "intro": "Gib nur einen Ordner frei. Suche per MCP nach Dateien, prüfe eine Umbenennung in der CLI und bestätige sie in Davflare.",
+      "steps": [
+        "Erstelle einen Schlüssel mit Lesezugriff auf einen Testordner. Prüfe, welche Dateinamen der Assistent sieht.",
+        "Erlaube Änderungen erst für den Umbenennungstest. Vergleiche in der Vorschau Quell- und Zielpfad.",
+        "Aktiviere die Bestätigung, genehmige den Auftrag im Web und prüfe das Ergebnis. Widerrufe den Testschlüssel danach."
+      ],
+      "faq": [
+        [
+          "Sieht der Assistent alle meine Dateien?",
+          "Die Freigabe eines Ordners umfasst auch Unterordner. Allgemeine Schlüssel können weiter reichen. Prüfe den Umfang, bevor du Dateinamen an einen KI-Dienst sendest."
+        ],
+        [
+          "Verschiebt die Vorschau Dateien?",
+          "Der Probelauf liefert nur einen Plan. Nach dem Absenden wartet der Auftrag bei aktivierter Bestätigung auf deine Freigabe."
+        ]
+      ],
+      "choose": "Was möchtest du ausprobieren?",
+      "connect": "Claude oder Cursor verbinden"
     }
   },
   "r2": {
@@ -315,7 +338,8 @@
     "sizeError": "Gib eine Dateigröße zwischen 0,001 und 1.000.000 MB ein.",
     "share": "Link zur Schätzung kopieren",
     "copied": "Link mit Tarif und Verbrauch kopiert.",
-    "manual": "Kopiere den folgenden Link von Hand."
+    "manual": "Kopiere den folgenden Link von Hand.",
+    "backup": "1 TB Backup"
   },
   "notes": {
     "choose": "Was möchtest du mit deinen Notizen tun?",

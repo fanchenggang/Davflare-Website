@@ -1,6 +1,6 @@
-# Obsidian kostenlos synchronisieren mit iCloud oder WebDAV?
+# Obsidian kostenlos synchronisieren auf Windows, iPhone und Mac
 
-Vergleiche Obsidian Sync, iCloud, WebDAV und eine einmalige Kopie anhand deiner Geräte, der Wiederherstellung und des vorhandenen Speichers.
+Vergleiche iCloud, Remotely Save mit WebDAV und Obsidian Sync. Prüfe die Kosten für einen Tresor mit 5 GB und teste die Wiederherstellung einer Notiz.
 
 ## Nur ein neuer Rechner?
 
@@ -21,3 +21,7 @@ Dein vorhandenes WebDAV-Konto reicht eventuell aus. Bei R2 Standard liegen 5 GB 
 ## Wiederherstellung vor dem Wechsel testen
 
 Synchronisiere eine Notiz mit Bild im Testtresor. Sichere ihn separat und ändere die Notiz. Stelle die alte Kopie in einem anderen Ordner wieder her und öffne das Bild. Wechsle erst danach mit dem echten Tresor. Verwende pro Ordner nur einen Sync-Dienst und behalte eine [separate Sicherung](https://obsidian.md/help/backup).
+
+## Was passiert bei einem zweiten Bucket?
+
+Liegen neben dem 5-GB-Tresor den ganzen Monat 8 GB Fotos in einem zweiten Bucket, zahlst du für 3 GB. Bleiben die Anfragen im Freikontingent, sind das im neuen Standardtarif rund 0,06 USD. Gib im [R2-Rechner](../r2-storage-costs/) 13 GB ein.

@@ -77,7 +77,7 @@
     "sponsorNav": "❤️ Sponsor",
     "privacy": "Anonymous site counts only. No search terms or file data.",
     "guideCenter": "Guides",
-    "guideIntro": "Set up your drive, sync notes and bookmarks, and publish your first site. Each guide includes a way to check the result.",
+    "guideIntro": "Estimate Cloudflare R2 costs, sync Obsidian over WebDAV, publish notes or organize files with AI. Each guide shows how to check the result.",
     "crumb": "Breadcrumb",
     "related": "Related guides",
     "allGuides": "All guides",
@@ -94,6 +94,7 @@
     "deployCategory": "Deployment & storage",
     "syncCategory": "Sync & migration",
     "publishCategory": "Publishing & automation",
+    "aiCategory": "AI file management",
     "calculator": "R2 cost calculator"
   },
   "demo": {
@@ -173,9 +174,9 @@
       ]
     },
     "obsidian-sync": {
-      "seo": "Obsidian sync and publishing with self-hosted WebDAV",
+      "seo": "Sync Obsidian across devices with WebDAV",
       "title": "Obsidian sync",
-      "intro": "Sync your Obsidian vault over WebDAV with Remotely Save. Publish selected notes as a linked site while keeping the rest private.",
+      "intro": "Keep a vault in sync on Windows, Mac, iPhone or Android. Compare costs, set up Remotely Save and check a missing attachment before moving your notes.",
       "steps": [
         "Back up your vault. For a self-hosted server, deploy Davflare with a private R2 bucket, set a username and password, then enable WebDAV. Enter the /webdav/ URL in Remotely Save.",
         "Sync one device at a time and verify a test note on both devices.",
@@ -257,7 +258,7 @@
       "title": "AI assistants via MCP",
       "intro": "Connect Claude or Cursor to your drive over MCP. Search by filename and review a proposed folder structure before moving anything.",
       "steps": [
-        "Enable API keys and MCP in Settings. Create a dedicated key for your client.",
+        "Enable API keys and MCP. Create a read-only key restricted to your sample folder.",
         "Export the MCP configuration for a trusted client and keep the key private.",
         "Try asking for the names and sizes of all PDFs in a folder. Review the results before allowing any changes."
       ],
@@ -271,6 +272,28 @@
           "Give each client its own API key. Revoke that key in Settings and remove the client configuration when you stop using it."
         ]
       ]
+    },
+    "ai-drive": {
+      "title": "AI cloud drive",
+      "seo": "Self-hosted AI cloud drive with folder permissions",
+      "intro": "Give an assistant access to one folder on your self-hosted drive. Find files with MCP, preview a rename in the CLI and approve it in Davflare.",
+      "steps": [
+        "Limit a dedicated key to a test folder with read access. Review the filenames the assistant can see.",
+        "Grant modify access only for the rename test. Check the original and proposed paths in the preview.",
+        "With confirmation enabled, approve the job in the drive and verify the result. Revoke the test key when finished."
+      ],
+      "faq": [
+        [
+          "Can the assistant see my whole drive?",
+          "A key scoped to one folder covers its subfolders. A general key may reach more. Check the scope before sharing even filenames with an AI service."
+        ],
+        [
+          "Does a preview move files?",
+          "A dry run returns the proposed change. You still need to submit it. With confirmation enabled, the change waits for your approval."
+        ]
+      ],
+      "choose": "Choose a task",
+      "connect": "Connect Claude or Cursor"
     }
   },
   "r2": {
@@ -315,7 +338,8 @@
     "sizeError": "Enter a file size from 0.001 to 1,000,000 MB.",
     "share": "Copy estimate link",
     "copied": "Link copied with rates and usage.",
-    "manual": "Select and copy the link below."
+    "manual": "Select and copy the link below.",
+    "backup": "1 TB backup"
   },
   "notes": {
     "choose": "What do you want to do with your notes?",

@@ -113,13 +113,28 @@ function render(lang, slug) {
       ["publish", hub + "publish-obsidian/"],
       ["example", home + "field-notes/"],
     ];
-    return `<nav class="note-paths" aria-label="${escape(notes.choose)}">
-      <h2>${escape(notes.choose)}</h2>
-      ${choices.map(([label, href]) => `<a href="${href}">${escape(notes[label])} ${icon("arrow")}</a>`).join("")}
+    return taskPaths(notes.choose, choices.map(([key, href]) => [notes[key], href]));
+  }
+
+  function aiPaths() {
+    const guide = library.forTopic("ai-drive");
+    return taskPaths(topic.choose, [
+      [topic.connect, library.href(library.forTopic("mcp"))],
+      ...guide.toc.map(({ label, anchor }) => [label, library.href(guide) + "#" + anchor]),
+      [site.selfHost, deploy],
+    ]);
+  }
+
+  function taskPaths(title, choices) {
+    return `<nav class="note-paths" aria-label="${escape(title)}">
+      <h2>${escape(title)}</h2>
+      ${choices.map(([label, href]) => `<a href="${href}">${escape(label)} ${icon("arrow")}</a>`).join("")}
     </nav>`;
   }
 
   function landing() {
+    const relatedGuides = library.guides.filter(g =>
+      slug === "ai-drive" || slug === "mcp" ? g.category.id === "ai" : g.topic === slug);
     const buttons = topic
       ? `<a class="primary" href="${library.href(library.forTopic(slug))}">${t("readGuide")} ${icon("arrow")}</a>${slug === "bookmark-manager" ? extension : deployLink}`
       : demoLink + deployLink;
@@ -131,7 +146,7 @@ function render(lang, slug) {
         <p>${escape(intro)}</p><div class="row">${buttons}${!topic || slug === "cloudflare-r2-drive" ? priceLink : ""}</div>
         ${topic ? "" : `<div class="hint">${t("sandbox")}</div>`}
       </div>
-      ${slug === "obsidian-sync" ? notePaths() : preview()}
+      ${slug === "obsidian-sync" ? notePaths() : slug === "ai-drive" ? aiPaths() : preview()}
     </section>
     ${topic?"":`<nav class="scenarios" aria-label="${t("workflow")}">
     <a href="${home}demo/?view=collection">${t("collection")} ↗</a>
@@ -147,7 +162,7 @@ function render(lang, slug) {
     <section class="faq topic-faq"><h2>${t("faq")}</h2>
       ${topic.faq.map(([q, a]) => `<details><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join("")}
     </section>
-    ${library.related(library.guides.filter((g) => g.topic === slug))}`
+    ${library.related(relatedGuides)}`
         : `<section id="features"><h2>${t("featuresTitle")}</h2>
       <div class="grid">${topics.map((item) => `<a href="${home}${item.slug}/"><div class="feature-icon">${icon(item.icon)}${icon("arrow")}</div><h3>${escape(item.title)}</h3><p>${escape(item.intro)}</p></a>`).join("")}</div></section>
     ${library.related(["cloudflare-r2-drive", "webdav", "obsidian-sync", "bookmark-manager"].map(library.forTopic), t("start"))}

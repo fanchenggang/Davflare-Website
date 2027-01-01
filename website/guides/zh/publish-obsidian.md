@@ -1,6 +1,6 @@
-# 自建 Obsidian Publish 替代方案，按需发布笔记
+# 自建 Obsidian Publish 替代方案，保留双链和图片
 
-从同步到网盘的笔记中选出公开内容，生成带目录、双向链接和图片的独立文档站。
+用两篇互链笔记和一张封面图搭建独立域名站点，预览读者看到的内容，比较 Davflare、Quartz 和 Obsidian Publish 的发布流程。
 
 ## 分开公开和私有内容
 

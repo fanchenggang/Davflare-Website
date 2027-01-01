@@ -23,6 +23,10 @@ export const topics = [
   {
     "slug": "mcp",
     "icon": "terminal"
+  },
+  {
+    "slug": "ai-drive",
+    "icon": "layers"
   }
 ];
 
@@ -57,6 +61,12 @@ export const categories = [
     entries: [
       ["publish-obsidian", "obsidian-sync", "book"],
       ["picgo-r2", "image-hosting", "image"],
+    ],
+  },
+  {
+    id: "ai",
+    entries: [
+      ["ai-file-organization", "ai-drive", "layers"],
       ["mcp-file-management", "mcp", "terminal"],
     ],
   },

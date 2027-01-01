@@ -1,6 +1,6 @@
 # Cloudflare R2와 Amazon S3 요금 비교 계산기
 
-표준 스토리지, 요청 수, 인터넷 다운로드에 따른 월 요금을 비교합니다. 아래 100 GB 개인 드라이브 예시에서 R2는 월 1.35달러 또는 1.67달러, S3는 3.20달러입니다.
+100 GB와 1 TB의 저장, 요청, 다운로드 비용을 비교하세요. 100 GB 예시에서 새 요금을 적용한 R2 Standard는 월 1.67달러, 미국 동부 us-east-1의 S3는 3.20달러입니다.
 
 ## 다운로드가 늘면 요금이 얼마나 달라질까요?
 
@@ -21,4 +21,8 @@
 
 [R2 요금만 계산하기](../r2-storage-costs/) · [R2 개인 드라이브 만들기](../deploy-cloudflare-workers/) · [Docker로 S3 연결하기](../docker-s3/)
 
-[Cloudflare R2](https://developers.cloudflare.com/r2/pricing/) · [Amazon S3](https://aws.amazon.com/s3/pricing/) · [AWS Data Transfer](https://aws.amazon.com/ec2/pricing/on-demand/) · 2026-12-31
+[Cloudflare R2](https://developers.cloudflare.com/r2/pricing/) · [Amazon S3](https://aws.amazon.com/s3/pricing/) · [AWS Data Transfer](https://aws.amazon.com/ec2/pricing/on-demand/) · 2027-01-01
+
+## 전체 백업을 내려받는다면?
+
+‘1 TB 백업’을 선택하고 AWS 무료 전송량을 100 GB로 둡니다. 20 GB를 받으면 S3는 23.90달러입니다. 요청 수는 그대로 두고 다운로드를 1,000 GB로 바꾸면 초과분 900 GB에 81달러가 붙어 총 **104.90달러**가 됩니다. 새 요금 기준 R2 Standard는 **18.32달러** 그대로입니다.

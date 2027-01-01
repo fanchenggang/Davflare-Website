@@ -1,6 +1,6 @@
-# Obsidian WebDAV sync with Remotely Save on desktop and mobile
+# Obsidian WebDAV sync with Remotely Save
 
-Share a vault between a computer and a phone. Back up your notes first, then verify both directions with a test note and an image.
+Connect a desktop and phone to one vault. See where the WebDAV URL ends, what to put in the base directory and how to test a two-way sync.
 
 ## Find your WebDAV address
 
@@ -54,5 +54,9 @@ On the old device, finish editing and pause automatic sync on both devices. Back
 - **Sync a phone and computer** — For ongoing sync, use the same WebDAV base folder and start with an empty destination vault. Let the first upload finish before downloading. Avoid running two sync services on the same folder.
 
 Open the newest note, an older note, an embedded image and an internal link. For ongoing sync, make a test edit and check it on the original device. If files are missing, pause both clients, keep the partial copy and open your backup in a fresh folder before retrying.
+
+## Where did the edit stop?
+
+In a test vault with encryption off, save `one` in `check.md` on the computer. Sync, then open the remote file in the drive. If it still shows the old text, check the computer’s upload log. If the drive shows `one` but the phone does not, check the phone’s folder and download filters. Edit the same note to `two` on the phone and repeat in reverse.
 
 [Compare sync methods](../obsidian-sync-options/) · [Windows and iPhone](../obsidian-windows-iphone/) · [Troubleshoot Remotely Save](../remotely-save-troubleshooting/)

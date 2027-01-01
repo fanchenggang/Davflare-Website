@@ -24,20 +24,20 @@
     "ru": "16305f1d551960cf"
   },
   "mcp-file-management.md": {
-    "zh": "b11e14c26583d422",
-    "zh-TW": "b11e14c26583d422",
-    "ja": "b11e14c26583d422",
-    "ko": "b11e14c26583d422",
-    "de": "b11e14c26583d422",
-    "ru": "b11e14c26583d422"
+    "zh": "50ece6dc5d5ee6b7",
+    "zh-TW": "50ece6dc5d5ee6b7",
+    "ja": "50ece6dc5d5ee6b7",
+    "ko": "50ece6dc5d5ee6b7",
+    "de": "50ece6dc5d5ee6b7",
+    "ru": "50ece6dc5d5ee6b7"
   },
   "obsidian-remotely-save.md": {
-    "zh": "8a4adca0ecb4da57",
-    "zh-TW": "8a4adca0ecb4da57",
-    "ja": "8a4adca0ecb4da57",
-    "ko": "8a4adca0ecb4da57",
-    "de": "8a4adca0ecb4da57",
-    "ru": "8a4adca0ecb4da57"
+    "zh": "27f8e522c52f7111",
+    "zh-TW": "27f8e522c52f7111",
+    "ja": "27f8e522c52f7111",
+    "ko": "27f8e522c52f7111",
+    "de": "27f8e522c52f7111",
+    "ru": "27f8e522c52f7111"
   },
   "picgo-r2.md": {
     "zh": "72a8cf331383fe04",
@@ -48,20 +48,20 @@
     "ru": "72a8cf331383fe04"
   },
   "publish-obsidian.md": {
-    "zh": "19521cf8b9338f9a",
-    "zh-TW": "19521cf8b9338f9a",
-    "ja": "19521cf8b9338f9a",
-    "ko": "19521cf8b9338f9a",
-    "de": "19521cf8b9338f9a",
-    "ru": "19521cf8b9338f9a"
+    "zh": "bcea3ed326330ca9",
+    "zh-TW": "bcea3ed326330ca9",
+    "ja": "bcea3ed326330ca9",
+    "ko": "bcea3ed326330ca9",
+    "de": "bcea3ed326330ca9",
+    "ru": "bcea3ed326330ca9"
   },
   "r2-storage-costs.md": {
-    "zh": "dab37a620df1cdf2",
-    "zh-TW": "dab37a620df1cdf2",
-    "ja": "dab37a620df1cdf2",
-    "ko": "dab37a620df1cdf2",
-    "de": "dab37a620df1cdf2",
-    "ru": "dab37a620df1cdf2"
+    "zh": "27c033115e2f00fa",
+    "zh-TW": "27c033115e2f00fa",
+    "ja": "27c033115e2f00fa",
+    "ko": "27c033115e2f00fa",
+    "de": "27c033115e2f00fa",
+    "ru": "27c033115e2f00fa"
   },
   "webdav-bookmark-sync.md": {
     "zh": "167376712d41fc03",
@@ -112,20 +112,20 @@
     "ru": "07332f8f6717dc75"
   },
   "r2-vs-s3.md": {
-    "zh": "b12ac1da77df3d04",
-    "zh-TW": "b12ac1da77df3d04",
-    "ja": "b12ac1da77df3d04",
-    "ko": "b12ac1da77df3d04",
-    "de": "b12ac1da77df3d04",
-    "ru": "b12ac1da77df3d04"
+    "zh": "66fa16997df48584",
+    "zh-TW": "66fa16997df48584",
+    "ja": "66fa16997df48584",
+    "ko": "66fa16997df48584",
+    "de": "66fa16997df48584",
+    "ru": "66fa16997df48584"
   },
   "obsidian-sync-options.md": {
-    "zh": "b3978a3eceb06841",
-    "zh-TW": "b3978a3eceb06841",
-    "ja": "b3978a3eceb06841",
-    "ko": "b3978a3eceb06841",
-    "de": "b3978a3eceb06841",
-    "ru": "b3978a3eceb06841"
+    "zh": "430245c209e91d0b",
+    "zh-TW": "430245c209e91d0b",
+    "ja": "430245c209e91d0b",
+    "ko": "430245c209e91d0b",
+    "de": "430245c209e91d0b",
+    "ru": "430245c209e91d0b"
   },
   "obsidian-windows-iphone.md": {
     "zh": "9d534ce5643b309b",
@@ -142,5 +142,13 @@
     "ko": "dadb1c5041079a84",
     "de": "dadb1c5041079a84",
     "ru": "dadb1c5041079a84"
+  },
+  "ai-file-organization.md": {
+    "zh": "ce7c7d8fe4e839c3",
+    "zh-TW": "ce7c7d8fe4e839c3",
+    "ja": "ce7c7d8fe4e839c3",
+    "ko": "ce7c7d8fe4e839c3",
+    "de": "ce7c7d8fe4e839c3",
+    "ru": "ce7c7d8fe4e839c3"
   }
 }
