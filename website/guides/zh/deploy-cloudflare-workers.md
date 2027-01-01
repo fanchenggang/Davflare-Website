@@ -21,6 +21,14 @@
 
 ![Davflare 网盘中的目录、预览和搜索](../../../drive-home.png)
 
+## 什么时候需要 D1 或队列
+
+需要加速搜索时，可在 Workers 或 Pages 上把独立的 D1 数据库绑定为 `FILE_INDEX`，打开**设置 → 存储容量**，等待索引状态变为 `ready`。文件仍保存在 R2，使用 D1 无需创建队列。
+
+如果其他应用会直接写入同一个桶，可在变更后手动重建索引，也可让独立 Worker 自动同步。通过队列接收 R2 事件能更快更新索引，也可以只开定时核对。已有 Pages 站点无需迁移。
+
+[配置可选的索引同步](https://github.com/fanchenggang/Davflare/blob/main/docs/worker-index-sync.zh-CN.md)
+
 ## 用两个文件夹试用个人网盘
 
 以后从 Worker 的 HTTPS 地址登录网盘。R2 桶负责存放文件，Davflare 管理登录、文件夹和分享。保持桶的公开地址关闭，不要把管理员密码发给收件人。

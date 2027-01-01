@@ -22,6 +22,14 @@ Aktiviere R2 und erstelle einen eigenen leeren Bucket. Lass den öffentlichen Zu
 
 Melde dich unter der zugewiesenen `workers.dev`-Adresse an. Prüfe unter `/#/setup`, ob R2 Lese- und Schreibzugriffe erlaubt. Zum Einbinden als Laufwerk aktiviere WebDAV und kontrolliere hier das Prüfergebnis.
 
+## Wann sind D1 und eine Queue sinnvoll?
+
+Binde für schnellere Suchen eine eigene D1-Datenbank in Workers oder Pages als `FILE_INDEX` ein. Öffne **Einstellungen → Speicherkapazität** und warte auf `ready`. Die Dateien bleiben in R2. D1 funktioniert ohne Queue.
+
+Wenn andere Apps direkt in den Bucket schreiben, kannst du den Index nach Änderungen neu aufbauen oder einen separaten Worker einsetzen. Er kann R2-Ereignisse über eine Queue empfangen oder nur einen regelmäßigen Abgleich ausführen. Deine Pages-Website kann auf Pages bleiben.
+
+[Optionalen Indexabgleich einrichten](https://github.com/fanchenggang/Davflare/blob/main/docs/worker-index-sync.md)
+
 ## Den Zugriff mit zwei Ordnern testen
 
 Melde dich künftig über die HTTPS-Adresse des Workers an. R2 speichert die Dateien, Davflare verwaltet Ordner und Freigaben. Lass die öffentliche Bucket-URL deaktiviert und gib dein Admin-Passwort niemals weiter.

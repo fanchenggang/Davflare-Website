@@ -56,6 +56,8 @@
     "checkBuild": "在本機檢查 Workers 建置",
     "prerequisites": "先安裝 Git 和 Node.js 24，以下命令只檢查建置，不會建立雲端資源。",
     "copy": "複製命令",
+    "indexOptions": "預設部署 Workers + R2。現有 Pages 與純 R2 部署無須變更。只想加快搜尋，可單獨啟用 D1。若其他工具也會直接寫入同一個儲存桶，可讓 Worker 透過 Cloudflare Queues 接收 R2 通知。",
+    "indexSetup": "設定選用的索引同步",
     "secret": "發布前請核對儲存貯體名稱，將 WEBDAV_USERNAME 和 WEBDAV_PASSWORD 設為密鑰。登入後開啟 /#/setup 確認儲存空間和 WebDAV。",
     "walkthrough": "Workers 圖文指南",
     "migration": "Workers 設定與移轉",

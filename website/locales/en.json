@@ -56,6 +56,8 @@
     "checkBuild": "Check a Workers build locally",
     "prerequisites": "With Git and Node.js 24 installed, check the build locally first. This step creates no cloud resources.",
     "copy": "Copy commands",
+    "indexOptions": "Workers + R2 is the default. Existing Pages and R2-only deployments need no changes. D1 can speed up search on its own. If other tools write to the bucket, a Worker can also consume R2 notifications through Cloudflare Queues.",
+    "indexSetup": "Set up optional index sync",
     "secret": "Before publishing, check the bucket name and set WEBDAV_USERNAME and WEBDAV_PASSWORD as secrets. After signing in, open /#/setup to verify storage and WebDAV.",
     "walkthrough": "Workers walkthrough",
     "migration": "Workers setup and migration",

@@ -56,6 +56,8 @@
     "checkBuild": "로컬에서 Workers 빌드 확인",
     "prerequisites": "Git과 Node.js 24를 설치한 후 아래 명령으로 빌드를 확인하세요. 클라우드 리소스는 생성되지 않습니다.",
     "copy": "명령 복사",
+    "indexOptions": "기본 배포는 Workers + R2입니다. 기존 Pages 또는 R2 단독 환경은 그대로 사용할 수 있습니다. 검색 속도를 높이려면 D1만 추가하세요. 다른 도구도 버킷에 직접 쓴다면 Worker에서 Cloudflare Queues를 통해 R2 알림을 받을 수 있습니다.",
+    "indexSetup": "선택적 색인 동기화 설정",
     "secret": "배포 전에 버킷 이름을 확인하고 WEBDAV_USERNAME과 WEBDAV_PASSWORD를 보안 비밀로 설정하세요. 로그인 후 /#/setup 에서 스토리지와 WebDAV를 확인하세요.",
     "walkthrough": "Workers 시작 안내",
     "migration": "Workers 설정 및 이전",

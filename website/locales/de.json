@@ -56,6 +56,8 @@
     "checkBuild": "Workers-Build lokal prüfen",
     "prerequisites": "Installiere Git und Node.js 24. Diese Befehle prüfen den Build, ohne Cloud-Ressourcen anzulegen.",
     "copy": "Befehle kopieren",
+    "indexOptions": "Standard ist Workers + R2. Bestehende Pages-Projekte und reine R2-Installationen bleiben unverändert. Für schnellere Suchen genügt optional D1. Schreiben weitere Tools direkt in den Bucket, kann ein Worker R2-Meldungen über Cloudflare Queues empfangen.",
+    "indexSetup": "Optionalen Indexabgleich einrichten",
     "secret": "Prüfe vor der Veröffentlichung den Bucket-Namen und hinterlege WEBDAV_USERNAME und WEBDAV_PASSWORD als Secrets. Prüfe nach der Anmeldung Speicher und WebDAV unter /#/setup.",
     "walkthrough": "Workers Schritt für Schritt",
     "migration": "Workers einrichten und migrieren",
