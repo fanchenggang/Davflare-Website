@@ -37,6 +37,7 @@ export const categories = [
       ["deploy-cloudflare-workers", "cloudflare-r2-drive", "cloud"],
       ["docker-s3", "cloudflare-r2-drive", "layers"],
       ["docker-minio", "cloudflare-r2-drive", "storage"],
+      ["r2-free-tier", "cloudflare-r2-drive", "layers"],
       ["r2-storage-costs", "cloudflare-r2-drive", "storage"],
       ["r2-vs-s3", "cloudflare-r2-drive", "layers"],
     ],

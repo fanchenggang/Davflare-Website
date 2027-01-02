@@ -216,6 +216,14 @@ for (const [url, doc] of pages) {
   const comparing = suffix === "guides/r2-vs-s3/";
   assert.equal(!!doc.querySelector('script[type="module"][src*="/r2.mjs?v="]'), hasCalculator || comparing, url);
   assert.equal(!!doc.querySelector("#r2-vs-s3"), comparing, url);
+  const freeTier = suffix === "guides/r2-free-tier/";
+  if (freeTier) {
+    assert.deepEqual([...doc.querySelectorAll('.prose a[href*="#r2="]')].map(a => a.href), [
+      guides + "r2-storage-costs/#r2=standard,6,30000,150000,0,4",
+      guides + "r2-storage-costs/#r2=standard,6,1000001,150000,0,4",
+    ], url);
+    get('.prose a[href="https://developers.cloudflare.com/r2/pricing/"]');
+  }
   if (hasCalculator || suffix === "guides/deploy-cloudflare-workers/")
     assert.equal(get('.prose a[href$="/r2-vs-s3/"]').href, guides + "r2-vs-s3/");
   if (suffix === "guides/deploy-cloudflare-workers/") {
@@ -263,6 +271,7 @@ for (const [url, doc] of pages) {
     }
   }
   if (hasCalculator) {
+    assert.equal(get('.prose a[href$="/r2-free-tier/"]').href, guides + "r2-free-tier/");
     const form = get("#r2-estimate");
     const money = new Intl.NumberFormat(doc.documentElement.lang, { style: "currency", currency: "USD" });
     const output = () => form.querySelector("output").textContent;
@@ -400,7 +409,18 @@ for (const [url, doc] of pages) {
     const context = url + " → " + target.href;
     if (el.tagName === "A") {
       assert.ok(pages.has(dest), context);
-      if (target.hash) assert.ok(pages.get(dest).getElementById(target.hash.slice(1)), context);
+      if (freeTier && target.hash.startsWith("#r2=")) {
+        // These fragments restore a calculator scenario, not a section ID.
+        const { window } = new JSDOM(read(target.pathname.slice(1) + "index.html"), { url: target.href });
+        const form = window.document.querySelector("#r2-estimate");
+        mountCalculator(form);
+        const locale = window.document.documentElement.lang;
+        const money = new Intl.NumberFormat(locale, { style: "currency", currency: "USD" });
+        const overage = target.hash.includes(",1000001,");
+        assert.equal(form.querySelector("output").textContent, money.format(overage ? 4.5 : 0), context);
+        assert.equal(form.querySelector("[data-files]").textContent, (1000).toLocaleString(locale), context);
+        window.close();
+      } else if (target.hash) assert.ok(pages.get(dest).getElementById(target.hash.slice(1)), context);
     } else assert.ok(existsSync(directory + target.pathname.slice(1)), context);
   }
 }

@@ -56,12 +56,12 @@
     "ru": "bcea3ed326330ca9"
   },
   "r2-storage-costs.md": {
-    "zh": "27c033115e2f00fa",
-    "zh-TW": "27c033115e2f00fa",
-    "ja": "27c033115e2f00fa",
-    "ko": "27c033115e2f00fa",
-    "de": "27c033115e2f00fa",
-    "ru": "27c033115e2f00fa"
+    "zh": "ee67e6fa7c58425e",
+    "zh-TW": "ee67e6fa7c58425e",
+    "ja": "ee67e6fa7c58425e",
+    "ko": "ee67e6fa7c58425e",
+    "de": "ee67e6fa7c58425e",
+    "ru": "ee67e6fa7c58425e"
   },
   "webdav-bookmark-sync.md": {
     "zh": "167376712d41fc03",
@@ -150,5 +150,13 @@
     "ko": "ce7c7d8fe4e839c3",
     "de": "ce7c7d8fe4e839c3",
     "ru": "ce7c7d8fe4e839c3"
+  },
+  "r2-free-tier.md": {
+    "de": "5f32b77eb753efc7",
+    "ja": "5f32b77eb753efc7",
+    "ko": "5f32b77eb753efc7",
+    "ru": "5f32b77eb753efc7",
+    "zh": "5f32b77eb753efc7",
+    "zh-TW": "5f32b77eb753efc7"
   }
 }

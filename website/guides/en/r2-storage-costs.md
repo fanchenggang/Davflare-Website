@@ -1,12 +1,12 @@
-# Cloudflare R2 pricing calculator for 100 GB and 1 TB
+# Cloudflare R2 pricing calculator with free tier
 
-Estimate storage and request charges after the free tier. With requests inside the allowance, 100 GB costs $1.67 a month at the new Standard rate and 1 TB costs $18.32.
+Estimate your monthly R2 bill after the 10 GB-month Standard free tier. Check remaining storage, request fees and costs for 100 GB or 1 TB.
 
 ## How to enter usage
 
 Enter monthly totals for all buckets on the account before deducting free usage. Use the average of daily storage peaks. Holding 8 GB and 4 GB in two buckets for a full month gives 12 GB-month. Enter actual request counts. LIST and PUT count toward A, GET and HEAD toward B.
 
-[Compare R2 and S3 costs](../r2-vs-s3/)
+[R2 free storage limit and request allowances](../r2-free-tier/) · [Compare R2 and S3 costs](../r2-vs-s3/)
 
 ## Free tier and rounding
 

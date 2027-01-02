@@ -1,12 +1,12 @@
-# Cloudflare R2 Kostenrechner für 100 GB und 1 TB
+# Cloudflare R2-Kostenrechner mit Freikontingent
 
-Berechne Speicher und Anfragen nach Abzug des Freikontingents. Bleiben die Anfragen gratis, kosten 100 GB im neuen Standardtarif 1,67 USD im Monat, 1 TB kostet 18,32 USD.
+Berechne deine R2-Kosten nach Abzug der 10 kostenlosen GB-Monate bei Standard. Prüfe Restplatz und Anfragekosten und vergleiche 100 GB mit 1 TB.
 
 ## Verbrauch eingeben
 
 Gib den Monatsverbrauch aller Buckets im Konto ein, ohne das Freikontingent abzuziehen. Verwende den Durchschnitt der täglichen Höchstwerte. Zwei Buckets mit 8 und 4 GB über den ganzen Monat ergeben 12 GB-Monate. Trage die Anzahl der Anfragen ein. LIST und PUT gehören zu A, GET und HEAD zu B.
 
-[Kosten von R2 und S3 vergleichen](../r2-vs-s3/)
+[Kostenloser R2-Speicher und Limits für Anfragen](../r2-free-tier/) · [Kosten von R2 und S3 vergleichen](../r2-vs-s3/)
 
 ## Freimengen und Rundung
 
